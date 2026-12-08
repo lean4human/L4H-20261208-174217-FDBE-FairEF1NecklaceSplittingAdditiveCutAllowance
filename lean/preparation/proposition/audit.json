@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "C=0 is allowed. Replacing a real allowance by a nonnegative integer at least as large preserves any valid upper bound.",
+      "clause": "uniform-cut-allowance",
+      "conclusion": "For a fixed t one bound must work uniformly across all admissible inputs, with the allocation chosen after those inputs.",
+      "definitions": "C is an added cut allowance beyond (t−1)(k+1). All cut counts and the baseline are integers.",
+      "dependencies": "Natural-number quantifiers, addition, multiplication and order.",
+      "hypotheses": "The abstract and Theorem 3.3 give the intended ranges t≥2 and k≥1. The first sentence of Question 6.1 specifies dependence on t alone.",
+      "nonvacuity": "For t=2, Theorem 2.1 supplies C=0, while the quantifier continues to arbitrary t.",
+      "quantifiers": "The existential C follows t and its lower bound and precedes every colour count, bead count, colouring and valuation.",
+      "scope_and_credit": "The four paper authors pose this question in §6.2, p. 24. They prove the two-recipient case in Theorem 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused label has count zero. For a nonempty necklace, eliminating unused labels weakly decreases the baseline and preserves all other conditions. The empty necklace has a direct allocation.",
+      "clause": "colours-and-common-values",
+      "conclusion": "Every colouring and common valuation meeting the displayed conditions is eligible for the allocation requirement.",
+      "definitions": "necklaceColourClass filters Fin n by colour. The common valuation sums real bead values over a bundle.",
+      "dependencies": "Fin, Finset.filter, Finset.card, divisibility on naturals and order on ℝ.",
+      "hypotheses": "An open necklace is finite and linearly ordered. Its colour counts are multiples of t.",
+      "nonvacuity": "One colour and t beads is admissible for every t≥2 and all nonnegative bead values.",
+      "quantifiers": "All positions are checked for nonnegativity and every colour class for divisibility. There is a single arbitrary real-valued bead function.",
+      "scope_and_credit": "The shared valuation is explicit in §1.2. The divisibility and fair-splitting setting also appear in Conjecture 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A colour of count zero gives equal zero quotas. For nonempty input, positive colour classes allocate at least one bead of that colour to every recipient.",
+      "clause": "exact-colour-fairness",
+      "conclusion": "The t bundles partition all bead positions and each receives the same count of each colour, hence its exact equal share.",
+      "definitions": "A bundle is the fibre of owner at a given recipient. Intersection with a colour fibre picks exactly the beads counted for that quota.",
+      "dependencies": "Finset.filter, finite intersections, and finite cardinality.",
+      "hypotheses": "owner is total, so each bead is assigned once. The input requires t to divide every colour count.",
+      "nonvacuity": "On a one-colour necklace of t beads a bijection between positions and recipients gives one bead per bundle.",
+      "quantifiers": "Every colour and every pair of labelled recipients are compared for the one existential owner function.",
+      "scope_and_credit": "Colour fairness is the first condition of the paper’s Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty bundle j contributes zero total and zero maximum. The i=j case follows from nonnegativity of the maximum.",
+      "clause": "bundle-specific-ef1",
+      "conclusion": "Removing a maximum-value bead from bundle j, when it is nonempty, makes its remainder worth at most bundle i. If no bead needs removing, the inequality already follows from nonnegativity.",
+      "definitions": "Finset sums give the two bundle values. The subtracted value is the largest bead in the compared bundle j, given by sup′ of its real values when nonempty.",
+      "dependencies": "Finset.sum, Finset.sup′ and the linear order and additive group on ℝ.",
+      "hypotheses": "The value function is common and nonnegative. The finite maximum is attained in any nonempty bundle.",
+      "nonvacuity": "Bundles containing a single bead satisfy EF1 for every common nonnegative valuation since each adjusted bundle value is zero.",
+      "quantifiers": "The inequality is required for every ordered pair i,j of the same allocation.",
+      "scope_and_credit": "This is the formula of Definition 1.1. The second question in §6.2 discusses a different condition using the maximum over the whole necklace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no cut after the last bead or around the endpoints. A necklace with no adjacent pairs has zero cuts. The budget allows equality.",
+      "clause": "linear-cut-budget",
+      "conclusion": "There is a fair EF1 allocation with no more than the baseline plus the uniform allowance.",
+      "definitions": "necklaceCutCount filters positions with a successor of different owner. Every transition must be cut, and these cuts suffice to assign maximal constant-owner runs.",
+      "dependencies": "Finset.filter and cardinality of the selected predecessor positions, and natural order and arithmetic.",
+      "hypotheses": "The order is the linear order on Fin n. The bound uses t≥2 and k≥1 as in the source.",
+      "nonvacuity": "Theorem 3.3 supplies instances requiring the baseline for every t≥2 and k≥1, and Theorem 2.1 attains it for all admissible two-recipient inputs.",
+      "quantifiers": "One inequality applies to the chosen owner, with C fixed before the input data.",
+      "scope_and_credit": "Definition 1.1 gives the cut count and Question 6.1 supplies the additive allowance. The baseline lower bound is due to the paper’s authors in Theorem 3.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d82fa609ac9933998b2bd078c2d35437188f765cd4350c33d8df8b2b66586d56",
+  "repository": "lean4human/L4H-20261208-174217-FDBE-FairEF1NecklaceSplittingAdditiveCutAllowance",
+  "reviewer_operation": "site-review-ik2bvh9M7VgZS_RJkeF7qeyHsjC1ps4OfTPu02J-3MI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper asks whether the fair EF1 upper bound can be enlarged by Cₜ depending only on t. The frozen manuscript preserves the finite open order, divisibility and common nonnegative additive valuation of Definition 1.1 and §1.2. The Lean quantifier order enforces uniformity and all three predicates share one total owner function. Adjacent-owner transitions give the precise minimum cut count, and the maximum over the compared bundle gives the EF1 inequality. The extension to unused colours and the empty necklace follows by restricting to present colours or using the empty assignment. The paper’s partial cases and the pinned TrureTuring two-recipient flip-walk theorem leave the general question open in the evidence reviewed.",
+  "source_digest": "4dbe5aff62fae0d5a16f8613eb7487f79445211280c46f0c34aef8ec97271633",
+  "target_id": "proposition"
+}

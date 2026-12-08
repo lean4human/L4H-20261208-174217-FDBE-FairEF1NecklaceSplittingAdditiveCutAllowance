@@ -24,6 +24,30 @@
           "value": "若答案为是，则固定分配人数后，即使颜色数增长，最坏情形所需切割次数超出已知下界的部分也由常数控制，同时满足逐色精确均分及去一珠无嫉妒性。"
         }
       },
+      "review": {
+        "boundary_cases": "A missing colour contributes zero, and deleting unused labels permits the smaller colour budget. At n=0 the unique empty allocation gives zero cuts, zero sums and zero maxima. For t≥2, natural subtraction t−1 agrees with the intended integer difference.",
+        "correspondence": {
+          "conclusion": "For each t a single nonnegative integer C is sufficient. For all admissible inputs there is an allocation which gives every recipient the same count of each colour, satisfies EF1 for every ordered pair and uses at most (t−1)(k+1)+C cuts.",
+          "correspondence": "The frozen statement and target agree on the order of the quantifiers and on the meaning of the three simultaneous allocation conditions. The integer allowance suffices since the budget and cut count before adding C are integral. Definition 1.1 identifies counted boundaries with the least number of cuts. The opening of §6.2 and Conjecture 1.2 establish the upper-bound reading.",
+          "definitions": "Beads are the positions of a finite open necklace. An owner function defines labelled bundles by its fibres. A cut is a change of owner at consecutive positions. The common bundle value is the sum of bead values, and the maximum bead value of an empty bundle is zero.",
+          "hypotheses": "There are t≥2 recipients and k≥1 colour labels. Each colour count is divisible by t and every bead has a common nonnegative real value.",
+          "reviewer": "site-review-ik2bvh9M7VgZS_RJkeF7qeyHsjC1ps4OfTPu02J-3MI",
+          "scope": "Question 6.1 first question. The other question on the same line asks for a global pairwise value discrepancy under the baseline cut budget. Question 6.2 introduces recipient-dependent valuations. Conjecture 1.2 asks for the baseline with zero allowance.",
+          "source_statement": "Alon, Grabarz, Grytczuk and Więcławska, Fair splitting of necklaces with valued beads, arXiv:2612.09956v1 (6 December 2026), §6.2, Question 6.1, first question, p. 24. Definition 1.1 and §1.2 are on p. 2."
+        },
+        "dependencies": "Pinned Mathlib supplies finite sums, finite sets, natural divisibility and the nonempty finite supremum on reals. The precise frozen Target.lean elaborated with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "The natural numbers t and k have lower bounds 2 and 1. Fin n is linearly ordered without wraparound. A single real-valued function gives additive valuations to all recipients.",
+        "evidence": {
+          "audit_sha256": "90d55a7fc20f35859c0b8d0bbb04fbfb4ea6f30885cdd3383d9fd62956eca047",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d82fa609ac9933998b2bd078c2d35437188f765cd4350c33d8df8b2b66586d56"
+        },
+        "nonvacuity": "For any t≥2 take a one-colour necklace of t beads and give each recipient one bead. Counts are divisible, all nonnegative bead valuations are admissible, every bundle has its single bead as maximum and there are t−1 cuts.",
+        "preparer": "site-publication-fdede593c12574d4480205cc11c2193721d9a801",
+        "reviewer": "site-review-ik2bvh9M7VgZS_RJkeF7qeyHsjC1ps4OfTPu02J-3MI",
+        "source_sha256": "4dbe5aff62fae0d5a16f8613eb7487f79445211280c46f0c34aef8ec97271633",
+        "target_digest": "5fa8f9382dc267741ede41874aadbd38aa06c41d985fcabee62c441c36992385"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "fdede593c12574d4480205cc11c2193721d9a801",
         "sha256": "4dbe5aff62fae0d5a16f8613eb7487f79445211280c46f0c34aef8ec97271633"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5fa8f9382dc267741ede41874aadbd38aa06c41d985fcabee62c441c36992385"
     }
   }
