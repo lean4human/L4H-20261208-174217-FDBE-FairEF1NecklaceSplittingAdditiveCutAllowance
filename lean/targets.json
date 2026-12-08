@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-174217-FDBE-FairEF1NecklaceSplittingAdditiveCutAllowance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $t\\geq 2$, does there exist a nonnegative integer $C_t$ with the following property?\n\nFor every integer $k\\geq 1$, take a finite open necklace $x_1,\\ldots,x_n$ whose bead colours are drawn from $k$ colours, with the number of beads of each colour divisible by $t$. Let $v(x)\\geq 0$ be an arbitrary real value for each bead $x$, shared by all recipients.\n\nThe beads can be partitioned into $t$ labelled bundles $B_1,\\ldots,B_t$ so that every bundle contains the same number of beads of each colour and there are at most $(t-1)(k+1)+C_t$ cuts. For each $r$ with $1\\leq r<n$, a cut is counted between consecutive beads $x_r,x_{r+1}$ if they are assigned to different bundles.\n\nThe same partition must be envy-free up to one bead (EF1). For every ordered pair of recipients $i,j$, require\n$$v(B_i)\\geq v(B_j)-M(B_j),$$\nwhere $v(B)=\\sum_{x\\in B}v(x)$ and $M(B)$ is the largest bead value in $B$, with $M(\\varnothing)=0$.",
+          "title": "Additive cut allowance for fair EF1 necklace splitting (Alon–Grabarz–Grytczuk–Więcławska, Question 6.1, first question)",
+          "value": "A positive answer would bound the excess over the known worst-case lower bound by a constant for each fixed number of recipients, even as the number of colours grows. It would preserve both exact colour quotas and envy-freeness up to one bead."
+        },
+        "zh": {
+          "statement": "对每个整数 $t\\geq 2$，是否存在一个非负整数 $C_t$，使得以下结论成立？\n\n对每个整数 $k\\geq 1$，考虑一条有限的开口项链 $x_1,\\ldots,x_n$。每颗珠子的颜色取自 $k$ 种颜色，且每种颜色的珠子数均可被 $t$ 整除。每颗珠子 $x$ 任取一个非负实数价值 $v(x)\\geq 0$，所有分配对象共用这一估值。\n\n可以将全部珠子划分为 $t$ 份 $B_1,\\ldots,B_t$，使每种颜色在各份中的珠子数相同，且切割次数至多为 $(t-1)(k+1)+C_t$。对每个满足 $1\\leq r<n$ 的 $r$，若相邻珠子 $x_r,x_{r+1}$ 分属不同份，就在两珠之间计一次切割。\n\n同一分割还须满足去除至多一颗珠子后的无嫉妒性（EF1）。对任意有序对 $i,j$，要求\n$$v(B_i)\\geq v(B_j)-M(B_j),$$\n其中 $v(B)=\\sum_{x\\in B}v(x)$，$M(B)$ 是 $B$ 中单颗珠子的最大价值，约定 $M(\\varnothing)=0$。",
+          "title": "公平且去一珠无嫉妒的项链分割所需的额外切割（Alon–Grabarz–Grytczuk–Więcławska 问题 6.1 第一问）",
+          "value": "若答案为是，则固定分配人数后，即使颜色数增长，最坏情形所需切割次数超出已知下界的部分也由常数控制，同时满足逐色精确均分及去一珠无嫉妒性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, §6.2, Question 6.1, first question (printed and PDF p. 24)",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed the question. They proved the bound with zero allowance for two recipients (Theorem 2.1) and for three recipients and one colour (Theorem 5.1), and sketched the one-colour case for four recipients (§6.1). Their Theorem 3.3 proves that (t − 1)(k + 1) cuts can be necessary.",
+        "revision": "fdede593c12574d4480205cc11c2193721d9a801",
+        "sha256": "4dbe5aff62fae0d5a16f8613eb7487f79445211280c46f0c34aef8ec97271633"
+      },
+      "state": "preparing",
+      "target_digest": "5fa8f9382dc267741ede41874aadbd38aa06c41d985fcabee62c441c36992385"
+    }
+  }
 }
